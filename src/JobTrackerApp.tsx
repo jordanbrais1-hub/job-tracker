@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { RouterProvider } from 'react-router';
+import AuthProvider from './auth/components/AuthProvider';
 import { appRouter } from './router/app.router';
 
 /** Shared React Query client: caches server data for the whole app. */
@@ -11,10 +12,12 @@ const queryClient = new QueryClient({
   },
 });
 
-/** Root component: sets up data fetching and the router. */
+/** Root component: sets up data fetching, the session and the router. */
 const JobTrackerApp = () => (
   <QueryClientProvider client={queryClient}>
-    <RouterProvider router={appRouter} />
+    <AuthProvider>
+      <RouterProvider router={appRouter} />
+    </AuthProvider>
     <ReactQueryDevtools initialIsOpen={false} />
   </QueryClientProvider>
 );

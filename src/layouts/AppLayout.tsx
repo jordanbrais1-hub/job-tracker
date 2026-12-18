@@ -1,5 +1,6 @@
 import { ChartColumn, SquareKanban } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router';
+import UserMenu from '@/auth/components/UserMenu';
 import { cn } from '@/lib/utils';
 
 const links = [
@@ -31,6 +32,7 @@ const AppLayout = () => (
             </NavLink>
           ))}
         </nav>
+        <UserMenu />
       </div>
     </header>
     <main className="mx-auto max-w-7xl px-4 py-6">

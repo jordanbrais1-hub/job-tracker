@@ -2,12 +2,14 @@
 
 A web app to track job applications from saved to offer, built with React 19 and TypeScript.
 
-> **Status:** in development. The project structure, routing and base layout are in place.
+> **Status:** in development. Accounts and the database schema are in place; the board comes next.
 
 ## Tech stack
 
 - React 19 with the React Compiler, TypeScript and Vite
 - React Router and TanStack Query
+- Supabase (Postgres, authentication, row level security)
+- React Hook Form, Zod and Zustand
 - Tailwind CSS v4 and shadcn/ui
 - Vitest and React Testing Library
 
@@ -19,8 +21,13 @@ Requires Node.js 22.12+ (developed with Node 24).
 git clone https://github.com/jordanbrais1-hub/job-tracker.git
 cd job-tracker
 npm install
-npm run dev
 ```
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Copy `.env.example` to `.env` and add your project URL and publishable key.
+3. In the Supabase SQL editor, run the files in `supabase/migrations` in order.
+4. In the authentication settings, set the site URL to `http://localhost:5173` and allow anonymous sign-ins (used by **Try demo**).
+5. Start the app with `npm run dev`.
 
 ## Scripts
 
@@ -39,8 +46,9 @@ Code is grouped by feature, so everything about one part of the app lives togeth
 ```
 src/
 ├── applications/   # Board and job applications: pages, types, helpers
+├── auth/           # Login, register, session and route guards
 ├── dashboard/      # Statistics
-├── components/ui/  # shadcn/ui components
+├── components/     # Shared components (shadcn/ui in components/ui)
 ├── layouts/        # Shared page frame
 ├── lib/            # Shared helpers
 ├── router/         # Route definitions
@@ -50,7 +58,7 @@ src/
 ## Roadmap
 
 - [x] Project setup
-- [ ] Database and login (Supabase)
+- [x] Database and login (Supabase)
 - [ ] Create, edit and delete applications
 - [ ] Drag-and-drop board with optimistic updates
 - [ ] Search and dashboard

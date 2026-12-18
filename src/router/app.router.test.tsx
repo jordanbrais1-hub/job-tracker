@@ -1,30 +1,49 @@
-import { render, screen } from '@testing-library/react';
-import { createMemoryRouter, RouterProvider } from 'react-router';
-import { describe, expect, test } from 'vitest';
-import { routes } from './app.router';
+import { act, screen } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vitest';
+import { useAuthStore } from '@/auth/store/auth.store';
+import { fakeSession, renderRoute } from '@/test/render-route';
 
-const renderAt = (path: string) =>
-  render(
-    <RouterProvider
-      router={createMemoryRouter(routes, { initialEntries: [path] })}
-    />,
-  );
+vi.mock('@/lib/supabase', () => ({ supabase: { auth: {} } }));
+
+const findPage = (name: string) =>
+  screen.findByRole('heading', { level: 1, name });
 
 describe('app routes', () => {
   test.each([
     ['/', 'Board'],
     ['/dashboard', 'Dashboard'],
     ['/does-not-exist', 'Page not found'],
-  ])('%s shows the "%s" page', async (path, heading) => {
-    renderAt(path);
+  ])('signed in: %s shows the "%s" page', async (path, heading) => {
+    renderRoute(path, fakeSession);
 
-    expect(
-      await screen.findByRole('heading', { level: 1, name: heading }),
-    ).toBeInTheDocument();
+    expect(await findPage(heading)).toBeInTheDocument();
+  });
+
+  test.each(['/', '/dashboard'])('signed out: %s goes to login', async (path) => {
+    const router = renderRoute(path, null);
+
+    expect(await findPage('Log in')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/login');
+  });
+
+  test('after login, returns to the page that was requested', async () => {
+    const router = renderRoute('/dashboard', null);
+    await findPage('Log in');
+
+    act(() => useAuthStore.getState().setSession(fakeSession));
+
+    expect(await findPage('Dashboard')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/dashboard');
+  });
+
+  test('signed in: /login goes to the board', async () => {
+    renderRoute('/login', fakeSession);
+
+    expect(await findPage('Board')).toBeInTheDocument();
   });
 
   test('the board has one column per status', async () => {
-    renderAt('/');
+    renderRoute('/', fakeSession);
 
     const columns = await screen.findAllByRole('heading', { level: 2 });
 
