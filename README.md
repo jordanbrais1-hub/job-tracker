@@ -74,4 +74,6 @@ src/
 - [x] Create, edit and delete applications
 - [x] Drag-and-drop board with optimistic updates
 - [x] Search and dashboard
-- [ ] End-to-end tests and CI
+- [x] Demo account with sample data
+- [x] Unit and component tests
+- [x] Deployment on Netlify
