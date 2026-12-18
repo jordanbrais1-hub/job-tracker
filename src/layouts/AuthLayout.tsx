@@ -4,10 +4,7 @@ import { Outlet } from 'react-router';
 const AuthLayout = () => (
   <main className="grid min-h-svh place-items-center px-4 py-10">
     <div className="w-full max-w-sm animate-in duration-700 ease-out fade-in slide-in-from-bottom-4">
-      <p className="mb-1 font-semibold tracking-tight">Job Tracker</p>
-      <p className="mb-10 text-sm text-muted-foreground">
-        Every application, from saved to offer.
-      </p>
+      <p className="mb-8 font-semibold tracking-tight">Job Tracker</p>
       <Outlet />
     </div>
   </main>

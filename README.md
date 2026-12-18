@@ -1,6 +1,6 @@
 # Job Tracker
 
-A web app to track job applications from saved to offer, built with React 19 and TypeScript.
+A job application tracker built with React 19 and TypeScript.
 
 **[Live demo](https://jordan-job-tracker.netlify.app)**: click **Try demo**, no sign-up needed.
 
