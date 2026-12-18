@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { CardContent, cardStyles } from '../components/ApplicationCard';
 import ApplicationPanel from '../components/ApplicationPanel';
 import BoardColumn from '../components/BoardColumn';
+import LoadDemoDataButton from '../components/LoadDemoDataButton';
 import { useApplications } from '../hooks/useApplications';
 import { useBoardDrag } from '../hooks/useBoardDrag';
 import { findCard, groupByStatus, searchApplications } from '../lib/board';
@@ -109,7 +110,16 @@ const BoardPage = () => {
         </div>
       ) : (
         <>
-          {query && matches.length === 0 && !isPending && (
+          {!isPending && applications.length === 0 && (
+            <div className="mb-4 flex animate-in flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4 duration-500 fade-in">
+              <p className="text-sm text-muted-foreground">
+                You have no applications yet. Add one, or load sample data to
+                try the app.
+              </p>
+              <LoadDemoDataButton />
+            </div>
+          )}
+          {query && applications.length > 0 && matches.length === 0 && (
             <p role="status" className="mb-4 text-sm text-muted-foreground">
               Nothing matches “{query}”.
             </p>

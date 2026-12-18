@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import {
+  addSampleApplications,
   createApplication,
   deleteApplication,
   getApplications,
@@ -34,6 +35,20 @@ const syncWhenIdle = (queryClient: QueryClient) => {
 
 export const useApplications = () =>
   useQuery({ queryKey: KEY, queryFn: getApplications });
+
+/** Adds the sample applications to the signed-in user's account. */
+export const useLoadDemoData = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationKey: KEY,
+    mutationFn: addSampleApplications,
+    // Returning the promise keeps the button disabled until the cards show.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: KEY }),
+    onError: () =>
+      toast.error('Could not load the demo data. Please try again.'),
+  });
+};
 
 /** Creates or edits an application. Waits for the server before showing it. */
 export const useSaveApplication = () => {

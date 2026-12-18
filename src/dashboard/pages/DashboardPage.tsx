@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { Link } from 'react-router';
+import LoadDemoDataButton from '@/applications/components/LoadDemoDataButton';
 import { useApplications } from '@/applications/hooks/useApplications';
 import type { Application } from '@/applications/types/application';
 import { Button } from '@/components/ui/button';
@@ -60,12 +61,19 @@ const DashboardPage = () => {
       {applications?.length ? (
         <Statistics applications={applications} />
       ) : applications ? (
-        <p className="text-muted-foreground">
-          There is nothing to measure yet.{' '}
-          <Link to="/" className="text-foreground underline underline-offset-4">
-            Add your first application
-          </Link>
-        </p>
+        <div className="space-y-4">
+          <p className="text-muted-foreground">
+            There is nothing to measure yet.{' '}
+            <Link
+              to="/"
+              className="text-foreground underline underline-offset-4"
+            >
+              Add your first application
+            </Link>{' '}
+            or load sample data.
+          </p>
+          <LoadDemoDataButton />
+        </div>
       ) : isError ? (
         <div role="alert" className="space-y-3 py-16 text-center">
           <p className="text-muted-foreground">

@@ -105,6 +105,25 @@ describe('BoardPage', () => {
     );
   });
 
+  test('an empty account can load the demo data', async () => {
+    const user = userEvent.setup();
+    vi.mocked(api.getApplications).mockResolvedValueOnce([]);
+    vi.mocked(api.addSampleApplications).mockResolvedValue();
+    renderRoute('/', fakeSession);
+
+    await user.click(
+      await screen.findByRole('button', { name: 'Load demo data' }),
+    );
+
+    expect(await screen.findByText('Lumen Labs')).toBeInTheDocument();
+    expect(api.addSampleApplications).toHaveBeenCalledOnce();
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('button', { name: 'Load demo data' }),
+      ).not.toBeInTheDocument(),
+    );
+  });
+
   test('offers to try again when loading fails', async () => {
     const user = userEvent.setup();
     vi.mocked(api.getApplications).mockRejectedValueOnce(new Error('offline'));
