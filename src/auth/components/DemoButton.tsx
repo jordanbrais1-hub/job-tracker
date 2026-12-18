@@ -1,31 +1,44 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
+import { addSampleApplications } from '@/applications/api/applications.api';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/supabase';
+import { useAuthStore } from '../store/auth.store';
 
-/** Signs in as a new anonymous user, so each visitor gets a private demo. */
+/**
+ * Signs in as a new anonymous user with sample data, so each visitor gets a
+ * private demo. GuestOnly waits for the data before opening the board.
+ */
 const DemoButton = () => {
-  const [isPending, setIsPending] = useState(false);
+  const { isPreparingDemo, setIsPreparingDemo } = useAuthStore();
   const [error, setError] = useState<string>();
 
   const startDemo = async () => {
-    setIsPending(true);
+    setIsPreparingDemo(true);
     setError(undefined);
+
     const { error } = await supabase.auth.signInAnonymously();
-    setError(error?.message);
-    setIsPending(false);
+    if (error) {
+      setError(error.message);
+    } else {
+      await addSampleApplications().catch(() =>
+        toast.error('The sample data could not be added.'),
+      );
+    }
+
+    setIsPreparingDemo(false);
   };
 
   return (
     <div className="space-y-2">
       <Button
         type="button"
-        variant="outline"
         size="lg"
         className="w-full"
-        disabled={isPending}
+        disabled={isPreparingDemo}
         onClick={startDemo}
       >
-        {isPending ? 'Opening demo…' : 'Try demo'}
+        {isPreparingDemo ? 'Preparing your demo…' : 'Try demo'}
       </Button>
       {error && (
         <p role="alert" className="text-sm text-destructive">

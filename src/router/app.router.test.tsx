@@ -4,6 +4,9 @@ import { useAuthStore } from '@/auth/store/auth.store';
 import { fakeSession, renderRoute } from '@/test/render-route';
 
 vi.mock('@/lib/supabase', () => ({ supabase: { auth: {} } }));
+vi.mock('@/applications/api/applications.api', () => ({
+  getApplications: async () => [],
+}));
 
 const findPage = (name: string) =>
   screen.findByRole('heading', { level: 1, name });

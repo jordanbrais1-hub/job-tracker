@@ -1,4 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { useAuthStore } from '@/auth/store/auth.store';
@@ -11,8 +12,15 @@ export const fakeSession = {
 
 /** Opens the app at a path, signed in or out. */
 export const renderRoute = (path: string, session: Session | null) => {
-  useAuthStore.setState({ session, isLoading: false });
+  useAuthStore.setState({ session, isLoading: false, isPreparingDemo: false });
   const router = createMemoryRouter(routes, { initialEntries: [path] });
-  render(<RouterProvider router={router} />);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  render(
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
   return router;
 };

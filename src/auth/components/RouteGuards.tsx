@@ -17,12 +17,12 @@ export const RequireAuth = () => {
 
 /** Signed-out users only. Also what moves the user into the app after login. */
 export const GuestOnly = () => {
-  const { session, isLoading } = useAuthStore();
+  const { session, isLoading, isPreparingDemo } = useAuthStore();
   const location = useLocation();
   const from = (location.state as { from?: Location } | null)?.from;
 
   if (isLoading) return <PageLoader />;
-  if (session) return <Navigate to={from ?? '/'} replace />;
+  if (session && !isPreparingDemo) return <Navigate to={from ?? '/'} replace />;
 
   return <Outlet />;
 };

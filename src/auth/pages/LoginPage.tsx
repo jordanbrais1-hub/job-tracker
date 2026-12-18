@@ -28,6 +28,10 @@ const LoginPage = () => {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Log in</h1>
+      <DemoButton />
+      <p className="flex items-center gap-3 text-xs text-muted-foreground before:h-px before:grow before:bg-border after:h-px after:grow after:bg-border">
+        or use your account
+      </p>
       <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <FormField
           id="email"
@@ -52,6 +56,7 @@ const LoginPage = () => {
         )}
         <Button
           type="submit"
+          variant="outline"
           size="lg"
           className="w-full"
           disabled={isSubmitting}
@@ -59,7 +64,6 @@ const LoginPage = () => {
           {isSubmitting ? 'Logging in…' : 'Log in'}
         </Button>
       </form>
-      <DemoButton />
       <p className="text-sm text-muted-foreground">
         No account yet?{' '}
         <Link

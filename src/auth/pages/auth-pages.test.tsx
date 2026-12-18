@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { addSampleApplications } from '@/applications/api/applications.api';
 import { renderRoute } from '@/test/render-route';
 
 const auth = vi.hoisted(() => ({
@@ -9,6 +10,7 @@ const auth = vi.hoisted(() => ({
   signUp: vi.fn(),
 }));
 vi.mock('@/lib/supabase', () => ({ supabase: { auth } }));
+vi.mock('@/applications/api/applications.api');
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -46,14 +48,16 @@ describe('LoginPage', () => {
     });
   });
 
-  test('the demo button signs in anonymously', async () => {
+  test('the demo button signs in anonymously and adds sample data', async () => {
     const user = userEvent.setup();
     auth.signInAnonymously.mockResolvedValue({ error: null });
+    vi.mocked(addSampleApplications).mockResolvedValue();
     renderRoute('/login', null);
 
     await user.click(await screen.findByRole('button', { name: 'Try demo' }));
 
     expect(auth.signInAnonymously).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(addSampleApplications).toHaveBeenCalledOnce());
   });
 });
 

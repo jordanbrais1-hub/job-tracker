@@ -11,7 +11,7 @@ const UserMenu = () => {
 
   return (
     <div className="ml-auto flex min-w-0 items-center gap-3">
-      <span className="truncate text-sm text-muted-foreground">
+      <span className="truncate text-sm text-muted-foreground max-sm:hidden">
         {user.is_anonymous ? 'Demo account' : user.email}
       </span>
       <Button
@@ -19,7 +19,7 @@ const UserMenu = () => {
         onClick={() => supabase.auth.signOut({ scope: 'local' })}
       >
         <LogOut aria-hidden />
-        Log out
+        <span className="max-sm:sr-only">Log out</span>
       </Button>
     </div>
   );

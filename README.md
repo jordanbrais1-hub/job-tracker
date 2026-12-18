@@ -2,7 +2,18 @@
 
 A web app to track job applications from saved to offer, built with React 19 and TypeScript.
 
-> **Status:** in development. Accounts and the database schema are in place; the board comes next.
+**[Live demo](https://jordan-job-tracker.netlify.app)**: click **Try demo**, no sign-up needed.
+
+![The Job Tracker board](public/og.png)
+
+## Features
+
+- Drag-and-drop board that works with mouse, touch and keyboard
+- Optimistic updates: a card moves instantly and goes back if saving fails
+- Add, edit and delete applications in a side panel
+- Search kept in the URL
+- Dashboard calculated from your applications
+- Private demo account with sample data for each visitor
 
 ## Tech stack
 
@@ -10,6 +21,7 @@ A web app to track job applications from saved to offer, built with React 19 and
 - React Router and TanStack Query
 - Supabase (Postgres, authentication, row level security)
 - React Hook Form, Zod and Zustand
+- dnd kit
 - Tailwind CSS v4 and shadcn/ui
 - Vitest and React Testing Library
 
@@ -59,7 +71,7 @@ src/
 
 - [x] Project setup
 - [x] Database and login (Supabase)
-- [ ] Create, edit and delete applications
-- [ ] Drag-and-drop board with optimistic updates
-- [ ] Search and dashboard
+- [x] Create, edit and delete applications
+- [x] Drag-and-drop board with optimistic updates
+- [x] Search and dashboard
 - [ ] End-to-end tests and CI
